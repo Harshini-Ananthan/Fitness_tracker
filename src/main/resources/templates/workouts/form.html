@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Workout Form</title>
+    <link rel="stylesheet" th:href="@{/css/workout.css}">
+</head>
+<body>
+<h1 th:if="${workout.workout_id == null}">Create Workout</h1>
+<h1 th:if="${workout.workout_id != null}">Edit Workout</h1>
+<form th:action="${workout.workout_id == null} ? @{/workouts} : @{/workouts/update/{workout_id}(workout_id=${workout.workout_id})}" 
+th:object="${workout}" method="post">
+    <label>Workout name: <input type="text" th:field="*{workout_name}"/></label><br/>
+
+    <User Dropdown >
+    <label>
+        User:
+        <select name="user_id" id="user_id" required>
+            <option value="">-- Select User --</option>
+            <option th:each="user : ${users}"
+                    th:value="${user.user_id}"
+                    th:text="${user.name}"
+                    th:selected="${category.user != null and user.user_id == category.user.user_id}">
+            </option>
+        </select>
+    </label>
+    <br/>
+
+    <label>Description: <input type="text" th:field="*{description}"/></label><br/>
+    <label>Difficulty: <input type="text" th:field="*{difficulty}"/></label><br/>
+    <label>Duration: <input type="number" step="0.01" th:field="*{duration}"/></label><br/>
+    <label>Date: <input type="date" th:field="*{date}"/></label><br/>
+    <label>Status: <input type="text" th:field="*{status}"/></label><br/> 
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

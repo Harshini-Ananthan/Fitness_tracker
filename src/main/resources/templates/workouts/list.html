@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Workouts</title>
+    <!-- link rel="stylesheet" th:href="@{/css/style.css}"-->
+</head>
+<body>
+<h1>Workouts</h1>
+<a href="/workouts/new">Add New Workout</a>
+<table>
+    <tr>
+        <th>Workout ID</th>
+        <th>User ID</th>
+        <th>Workout Name</th>
+        <th>Description</th>
+        <th>Difficulty</th>
+        <th>Duration</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="workout : ${workouts}">
+        <td th:text="${workout.workout_id}"></td>
+        <td th:text="${workout.user.user_id}"></td>
+        <td th:text="${workout.workout_name}"></td>
+        <td th:text="${workout.description}"></td>
+        <td th:text="${workout.difficulty}"></td>
+        <td th:text="${workout.duration}"></td>
+        <td th:text="${workout.date}"></td>
+        <td th:text="${workout.status}"></td>
+        <td>
+            <a th:href="@{/workouts/edit/{workout_id}(workout_id=${workout.workout_id})}">Edit</a>
+            <a th:href="@{/workouts/delete/{workout_id}(workout_id=${workout.workout_id})}">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

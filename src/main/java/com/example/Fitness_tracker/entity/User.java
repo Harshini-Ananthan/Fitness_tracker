@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
-// import java.util.List;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -22,6 +22,6 @@ public class User {
     private float weight;
     private LocalDate join_date;
 
-    // @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    // private List<Ticket> tickets;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Workout> workouts;
 }
