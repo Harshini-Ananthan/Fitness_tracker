@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Form</title>
+    <link rel="stylesheet" th:href="@{/css/user.css}">
+</head>
+<body>
+<h1 th:if="${user.user_id == null}">Create User</h1>
+<h1 th:if="${user.user_id != null}">Edit User</h1>
+<form th:action="${user.user_id == null} ? @{/users} : @{/users/update/{user_id}(user_id=${user.user_id})}" 
+th:object="${user}" method="post">
+    <label>Name: <input type="text" th:field="*{name}"/></label><br/>
+    <label>Email: <input type="email" th:field="*{email}"/></label><br/>
+    <label>Role: <input type="text" th:field="*{role}"/></label><br/>
+    <label>Age: <input type="number" th:field="*{age}"/></label><br/>
+    <label>Height: <input type="number" step="0.01" th:field="*{height}"/></label><br/>
+    <label>Weight: <input type="number" step="0.01" th:field="*{weight}"/></label><br/>
+    <label>Join Date: <input type="date" th:field="*{join_date}"/></label><br/> 
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

@@ -19,22 +19,27 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    public Optional<User> getUserById(Long id) {
-        return userRepository.findById(id);
+    public Optional<User> getUserById(Long user_id) {
+        return userRepository.findById(user_id);
     }
 
     public User createUser(User user) {
         return userRepository.save(user);
     }
 
-    public User updateUser(Long id, User userDetails) {
-        User user = userRepository.findById(id).orElseThrow();
+    public User updateUser(Long user_id, User userDetails) {
+        User user = userRepository.findById(user_id).orElseThrow();
         user.setName(userDetails.getName());
         user.setEmail(userDetails.getEmail());
+        user.setRole(userDetails.getRole());
+        user.setAge(userDetails.getAge());
+        user.setHeight(userDetails.getHeight());
+        user.setWeight(userDetails.getWeight());
+        user.setJoin_date(userDetails.getJoin_date());
         return userRepository.save(user);
     }
 
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
+    public void deleteUser(Long user_id) {
+        userRepository.deleteById(user_id);
     }
 }
